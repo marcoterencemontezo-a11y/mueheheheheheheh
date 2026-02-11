@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffecf5;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            background-image: linear-gradient(to bottom, #ffecf5, #fff8fc);
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+            margin-top: 50px;
+        }
+        
+        h1 {
+            color: #d64161;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .date-display {
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .buttons {
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        #yes-btn {
+            background-color: #f67280;
+            color: white;
+        }
+        
+        #yes-btn:hover {
+            background-color: #c06c84;
+            transform: scale(1.05);
+        }
+        
+        #no-btn {
+            background-color: #6c5b7b;
+            color: white;
+            position: relative;
+        }
+        
+        .hidden-message {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hidden-message h2 {
+            color: #d64161;
+            margin-bottom: 15px;
+        }
+        
+        .hidden-message p {
+            color: #333;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+        
+        /* Floating elements */
+        .floating-element {
+            position: absolute;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .heart {
+            color: #ff6b6b;
+            font-size: 2rem;
+        }
+        
+        .lantern {
+            color: #ff9a3c;
+            font-size: 2.5rem;
+        }
+        
+        .dinosaur {
+            color: #5d823b;
+            font-size: 2.2rem;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(10vw, 20vh) rotate(5deg);
+            }
+            50% {
+                transform: translate(20vw, 10vh) rotate(-5deg);
+            }
+            75% {
+                transform: translate(5vw, 25vh) rotate(3deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Will you be my Chinese New Year and Valentine date????</h1>
+
+        <div class="date-display">
+            <p>Chinese New Year: February 17-18, 2024</p>
+        </div>
+        
+        <div class="buttons">
+            <button id="yes-btn">Yes Marcopogi123</button>
+            <button id="no-btn">Nopeeee </button>
+        </div>
+        
+        <div class="hidden-message" id="hidden-message">
+            <h2>Thankyou sammy for saying Yesssss!!!!!💖</h2>
+            <p>I'll Plan something and i hope you are free on february 18, wednesday
+
+            </p>
+        </div>
+    </div>
+    
+    <!-- Floating elements will be added here by JavaScript -->
+    
+    <script>
+        // Add floating elements
+        const elements = ['❤️', '🏮', '🦕'];
+        const classes = ['heart', 'lantern', 'dinosaur'];
+        
+        for (let i = 0; i < 12; i++) {
+            const element = document.createElement('div');
+            element.classList.add('floating-element');
+            
+            const randomElement = elements[Math.floor(Math.random() * elements.length)];
+            const randomClass = classes[elements.indexOf(randomElement)];
+            
+            element.classList.add(randomClass);
+            element.innerHTML = randomElement;
+            
+            // Random position
+            element.style.left = Math.random() * 90 + 'vw';
+            element.style.top = Math.random() * 90 + 'vh';
+            
+            // Random animation duration
+            element.style.animationDuration = (10 + Math.random() * 20) + 's';
+            element.style.animationDelay = Math.random() * 5 + 's';
+            
+            document.body.appendChild(element);
+        }
+        
+        // Button functionality
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const message = document.getElementById('hidden-message');
+        
+        // Make No button move away when hovered
+        noBtn.addEventListener('mouseover', function() {
+            const x = Math.random() * (window.innerWidth - this.offsetWidth);
+            const y = Math.random() * (window.innerHeight - this.offsetHeight);
+            
+            this.style.position = 'absolute';
+            this.style.left = x + 'px';
+            this.style.top = y + 'px';
+        });
+        
+        // Show message when Yes is clicked
+        yesBtn.addEventListener('click', function() {
+            message.style.display = 'block';
+            // Add floating hearts celebration
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'absolute';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = -50 + 'px';
+                heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                heart.style.opacity = Math.random();
+                heart.style.animation = `fall ${Math.random() * 5 + 3}s linear forwards`;
+                
+                document.body.appendChild(heart);
+                
+                // Remove hearts after animation completes
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }
+        });
+        
+        // Add falling animation for celebration
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fall {
+                to {
+                    transform: translateY(105vh) rotate(360deg);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
